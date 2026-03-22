@@ -1,0 +1,57 @@
+---
+import { translations } from '../i18n/translations';
+const en = translations.en.education;
+const es = translations.es.education;
+---
+
+<section id="education">
+  <div class="container">
+    <div class="section-title fade-in">
+      <h2 data-en={en.title} data-es={es.title}>{en.title}</h2>
+      <span class="accent-line"></span>
+    </div>
+
+    <div class="edu-grid">
+      {en.items.map((item, i) => (
+        <div class="glass fade-in" style={`padding: var(--card-padding);`}>
+          <div class="edu-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c0 1.657 2.686 3 6 3s6-1.343 6-3v-5"/>
+            </svg>
+          </div>
+          <h3 data-en={item.degree} data-es={es.items[i].degree}>{item.degree}</h3>
+          <p class="school" data-en={item.school} data-es={es.items[i].school}>{item.school}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .edu-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.75rem;
+    background: var(--pill-bg);
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .school {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+  }
+</style>

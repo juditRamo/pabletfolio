@@ -1,0 +1,56 @@
+---
+import { translations } from '../i18n/translations';
+const en = translations.en.skills;
+const es = translations.es.skills;
+---
+
+<section id="skills">
+  <div class="container">
+    <div class="section-title fade-in">
+      <h2 data-en={en.title} data-es={es.title}>{en.title}</h2>
+      <span class="accent-line"></span>
+    </div>
+
+    <div class="skills-card glass fade-in" style={`padding: var(--card-padding);`}>
+      {en.categories.map((cat, i) => (
+        <div class="skill-group">
+          <h4 data-en={cat.name} data-es={es.categories[i].name}>{cat.name}</h4>
+          <div class="pills">
+            {cat.items.map((item) => (
+              <span class="pill">{item}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills-card {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .skill-group {
+    margin-bottom: 1.75rem;
+  }
+
+  .skill-group:last-child {
+    margin-bottom: 0;
+  }
+
+  .skill-group h4 {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.75rem;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+</style>

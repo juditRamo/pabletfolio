@@ -1,0 +1,69 @@
+---
+import { translations } from '../i18n/translations';
+const en = translations.en.projects;
+const es = translations.es.projects;
+---
+
+<section id="projects">
+  <div class="container">
+    <div class="section-title fade-in">
+      <h2 data-en={en.title} data-es={es.title}>{en.title}</h2>
+      <span class="accent-line"></span>
+    </div>
+
+    {en.items.map((project, i) => (
+      <div class="project-card glass fade-in" style={`padding: var(--card-padding);`}>
+        <div class="project-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <h3 data-en={project.name} data-es={es.items[i].name}>{project.name}</h3>
+        <p class="project-desc" data-en={project.description} data-es={es.items[i].description}>{project.description}</p>
+        <div class="pills">
+          {project.tech.map((t) => (
+            <span class="pill">{t}</span>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .project-card {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .project-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.75rem;
+    background: var(--pill-bg);
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .project-card h3 {
+    margin-bottom: 0.75rem;
+  }
+
+  .project-desc {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+</style>
